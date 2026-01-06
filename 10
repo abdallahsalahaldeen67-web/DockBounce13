@@ -1,0 +1,18 @@
+#import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
+
+%hook SBDockView
+
+- (void)didMoveToWindow {
+    %orig;
+
+    CAKeyframeAnimation *bounce = [CAKeyframeAnimation animationWithKeyPath:@"transform.translation.y"];
+    bounce.values = @[ @0, @-18, @0 ];
+    bounce.keyTimes = @[ @0, @0.5, @1 ];
+    bounce.duration = 0.45;
+    bounce.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseOut];
+
+    [self.layer addAnimation:bounce forKey:@"DockBounce13"];
+}
+
+%end
